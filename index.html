@@ -3,25 +3,590 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EcomPlus Public Tech Index</title>
+  <title>EcomPlus (ecomplus.in) — Commerce Engineering, B2B Seller Tools &amp; Tech Index</title>
+  <meta name="description" content="Official EcomPlus India (ecomplus.in) engineering portal. High-speed storefront architecture, free B2B seller tools (/tools), AEO/GEO content-commerce, and app.ecomplus.in SaaS." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="canonical" href="https://ecomplusindia.github.io/" />
+  <link rel="icon" href="./assets/ecomplus-logo.webp" type="image/webp" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EcomPlus India" />
+  <meta property="og:title" content="EcomPlus (ecomplus.in) — Commerce Engineering &amp; Tech Index" />
+  <meta property="og:description" content="Explore the EcomPlus 6-Cylinder commerce ecosystem: ecomplus.in flagship store, /tools B2B suite, app.ecomplus.in SaaS, and open-source kits." />
+  <meta property="og:url" content="https://ecomplusindia.github.io/" />
+  <meta property="og:image" content="https://ecomplusindia.github.io/assets/ecomplus-banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EcomPlus (ecomplus.in) — Commerce Engineering &amp; Tech Index" />
+  <meta name="twitter:description" content="Modern Indian commerce engineering, B2B seller tools, and AEO/GEO architecture." />
+  <meta name="twitter:image" content="https://ecomplusindia.github.io/assets/ecomplus-banner.png" />
+
+  <!-- Structured Data (AEO / GEO JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ecomplus.in/#organization",
+        "name": "EcomPlus India",
+        "url": "https://ecomplus.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ecomplusindia.github.io/assets/ecomplus-logo.webp",
+          "width": 180,
+          "height": 55
+        },
+        "email": "ecomplusindia@gmail.com",
+        "sameAs": [
+          "https://github.com/ecomplusindia",
+          "https://ecomplusindia.github.io"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ecomplusindia.github.io/#website",
+        "url": "https://ecomplusindia.github.io/",
+        "name": "EcomPlus Public Tech Index",
+        "publisher": { "@id": "https://ecomplus.in/#organization" }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://ecomplusindia.github.io/#tech-index",
+        "name": "EcomPlus Public Tech Index",
+        "description": "Sanitized directory of approved public EcomPlus commerce kits, developer tools, and open initiatives.",
+        "isPartOf": { "@id": "https://ecomplusindia.github.io/#website" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f4f6f9;
+      --bg-card: #ffffff;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --brand-navy: #0f3a66;
+      --brand-blue: #1a5b9c;
+      --brand-accent: #e05d00;
+      --brand-green: #1e7e34;
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink-primary);
+      background-color: var(--bg-page);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(a, button, input):focus-visible {
+      outline: 3px solid var(--brand-blue);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--brand-navy);
+      color: #ffffff;
+      padding: 0.625rem 1rem;
+      font-weight: 600;
+      z-index: 100;
+      border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 4.5rem;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-link img {
+      display: block;
+      height: 40px;
+      width: auto;
+    }
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+    .nav-list a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: 0.5rem 0.25rem;
+    }
+    .nav-list a:hover { color: var(--brand-navy); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--brand-navy);
+      color: #ffffff !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--brand-blue); }
+
+    /* Hero */
+    .hero {
+      padding-block: 4.5rem 3.5rem;
+      background: linear-gradient(180deg, var(--bg-subtle) 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--brand-navy);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+    }
+    h1 {
+      margin: 1.25rem 0 1rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      max-width: 22ch;
+      color: var(--ink-primary);
+    }
+    .hero-lead {
+      margin: 0 0 2rem;
+      font-size: 1.125rem;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.65rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--brand-navy);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--brand-blue); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--brand-navy);
+      color: var(--brand-navy);
+    }
+
+    /* Sections */
+    .section { padding-block: 4rem; }
+    .section-alt {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .section-header {
+      margin-bottom: 2rem;
+      max-width: 64ch;
+    }
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    .card-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-accent);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.125rem;
+      color: var(--ink-primary);
+    }
+    .card-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+    .link-inline {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      text-decoration: none;
+    }
+    .link-inline:hover { text-decoration: underline; }
+
+    /* Tech Index Search & Cards */
+    .index-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .search-box label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .search-box input {
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      color: var(--ink-primary);
+      background: #ffffff;
+      min-width: 240px;
+    }
+    .status-text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-id {
+      background: var(--bg-subtle);
+      color: var(--brand-navy);
+      border: 1px solid var(--border-hairline);
+    }
+    .badge-status {
+      background: #eaf7ee;
+      color: var(--brand-green);
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+      margin: 0.25rem 0 0;
+      padding: 0;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    /* Brand Showcase Banner */
+    .banner-frame {
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      box-shadow: var(--shadow-md);
+    }
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .banner-caption {
+      padding: 0.75rem 0.5rem 0.25rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 2.5rem;
+      background: #ffffff;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .footer-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--brand-navy); text-decoration: underline; }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>EcomPlus Public Tech Index</h1>
-    <p>Approved open-source tools and commerce kits from <a href="https://ecomplus.in">ecomplus.in</a>.</p>
-    <ul id="projects"></ul>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://ecomplus.in" class="brand-link" aria-label="EcomPlus Home (ecomplus.in)">
+        <img src="./assets/ecomplus-logo.webp" alt="EcomPlus" width="180" height="55" fetchpriority="high" />
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#ecosystem">Ecosystem</a></li>
+          <li><a href="#cylinders">6 Cylinders</a></li>
+          <li><a href="#tech-index">Tech Index</a></li>
+          <li><a href="https://github.com/ecomplusindia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://ecomplus.in" class="nav-cta" target="_blank" rel="noopener noreferrer">Visit ecomplus.in ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Commerce Engineering • ecomplus.in</span>
+        <h1>Modern Indian Commerce Infrastructure &amp; Open Tech Index</h1>
+        <p class="hero-lead">
+          EcomPlus unifies high-speed SSR/SSG storefronts, Answer Engine Optimization (AEO/GEO), free B2B seller utilities on <code>ecomplus.in/tools</code>, and isolated multi-tenant SaaS on <code>app.ecomplus.in</code>.
+        </p>
+        <div class="hero-actions">
+          <a href="https://ecomplus.in" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Explore ecomplus.in</a>
+          <a href="#tech-index" class="btn btn-secondary">Browse Public Tech Index</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Domain &amp; Platform Architecture</h2>
+          <p class="section-desc">Strict domain separation preserves root Core Web Vitals while compounding organic search authority on <code>ecomplus.in</code>.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-kicker">Root Domain</span>
+            <h3 class="card-title">ecomplus.in &amp; /products</h3>
+            <p class="card-body">Flagship Content-Commerce storefront with Answer-First product reviews, WCAG 2.2 AA accessibility, and Zero-Waste Affiliate fallbacks.</p>
+            <a href="https://ecomplus.in" class="link-inline" target="_blank" rel="noopener noreferrer">Open Storefront ↗</a>
+          </article>
+          <article class="card">
+            <span class="card-kicker">SEO Authority Flywheel</span>
+            <h3 class="card-title">ecomplus.in/tools/*</h3>
+            <p class="card-body">Free GST, margin, ROI, and JSON-LD utilities served under the root subdirectory so backlinks directly strengthen <code>ecomplus.in</code>.</p>
+            <a href="https://ecomplus.in/tools" class="link-inline" target="_blank" rel="noopener noreferrer">Explore B2B Tools ↗</a>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Subdomain SaaS</span>
+            <h3 class="card-title">app.ecomplus.in</h3>
+            <p class="card-body">Isolated enterprise B2B SaaS platform for seller telemetry, Razorpay/Stripe/UPI automation, and subscription workflows.</p>
+            <a href="https://app.ecomplus.in" class="link-inline" target="_blank" rel="noopener noreferrer">Launch SaaS App ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cylinders" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>The 6-Cylinder Ecosystem</h2>
+          <p class="section-desc">Six coordinated engines driving customer acquisition, conversion, and merchant retention.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-kicker">Cylinder 1</span>
+            <h3 class="card-title">Flagship Store &amp; D2C</h3>
+            <p class="card-body">Deterministic checkout, server-side GST calculation, HMAC-verified webhooks, and Shiprocket/3PL logistics sync.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Cylinder 2</span>
+            <h3 class="card-title">AEO / GEO &amp; Micro-Blogs</h3>
+            <p class="card-body">Structured <code>Product</code>, <code>Offer</code>, <code>FAQPage</code>, and <code>SoftwareApplication</code> JSON-LD built for AI citations.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Cylinder 3</span>
+            <h3 class="card-title">Distribution Factory</h3>
+            <p class="card-body">Repeatable YouTube Shorts, Instagram Reels, and Pinterest visual pipelines fed from centralized creative kits.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Cylinder 4</span>
+            <h3 class="card-title">/tools SEO Flywheel</h3>
+            <p class="card-body">High-intent seller calculators that capture organic traffic and funnel merchants into the EcomPlus platform.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Cylinder 5</span>
+            <h3 class="card-title">CRM &amp; Zero-Waste Affiliates</h3>
+            <p class="card-body">Compliant partner attribution (<code>rel="sponsored nofollow"</code>), creator workflows, and lifecycle retention.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Cylinder 6</span>
+            <h3 class="card-title">B2B SaaS &amp; Mobile Apps</h3>
+            <p class="card-body">Cross-platform Flutter/RN merchant &amp; shopper apps backed by <code>app.ecomplus.in</code> multi-tenant APIs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech-index" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Public Tech Index</h2>
+          <p class="section-desc">Approved public initiatives synchronized from the <code>ecomplus-core</code> Single Source of Truth registry.</p>
+        </div>
+
+        <div class="index-controls">
+          <search>
+            <form id="project-search-form" class="search-box">
+              <label for="project-filter">Filter projects</label>
+              <input id="project-filter" type="search" placeholder="Search by name, tag, or ID..." autocomplete="off" />
+            </form>
+          </search>
+          <p id="projects-status" class="status-text" aria-live="polite">Loading public projects...</p>
+        </div>
+
+        <div id="projects-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <figure class="banner-frame">
+          <img src="./assets/ecomplus-banner.png" alt="EcomPlus India — Product Reviews, Smart Recommendations and Best Deals" width="2752" height="1536" loading="lazy" />
+          <figcaption class="banner-caption">EcomPlus India (<code>ecomplus.in</code>) — Curated Product Reviews, Smart Recommendations &amp; Commerce Engineering.</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
-  <script>
-    fetch('./data/projects.json')
-      .then((r) => r.json())
-      .then((data) => {
-        const list = document.getElementById('projects');
-        (data.projects || []).forEach((p) => {
-          const li = document.createElement('li');
-          li.textContent = `${p.id} — ${p.name}: ${p.summary}`;
-          list.appendChild(li);
-        });
-      });
-  </script>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 EcomPlus India (<a href="https://ecomplus.in" target="_blank" rel="noopener noreferrer">ecomplus.in</a>). Engineered for WCAG 2.2 AA &amp; Core Web Vitals.</p>
+      <ul class="footer-links">
+        <li><a href="https://ecomplus.in" target="_blank" rel="noopener noreferrer">ecomplus.in</a></li>
+        <li><a href="https://app.ecomplus.in" target="_blank" rel="noopener noreferrer">app.ecomplus.in</a></li>
+        <li><a href="https://github.com/ecomplusindia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:ecomplusindia@gmail.com">ecomplusindia@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script defer src="./app.js"></script>
 </body>
 </html>
