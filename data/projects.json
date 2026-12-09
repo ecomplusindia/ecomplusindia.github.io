@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "ECP-005",
+      "slug": "ecomplus-index",
+      "name": "EcomPlus Public Tech Index",
+      "repo": "ecomplusindia/ecomplusindia.github.io",
+      "stack": "website",
+      "cylinders": [
+        4,
+        6
+      ],
+      "status": "active",
+      "tags": [
+        "web",
+        "portal",
+        "index"
+      ],
+      "summary": "Public GitHub Pages index portal showcasing approved open-source EcomPlus tools and commerce kits.",
+      "url": "https://ecomplusindia.github.io"
+    }
+  ]
+}

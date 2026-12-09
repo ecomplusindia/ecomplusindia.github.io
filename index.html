@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcomPlus Public Tech Index</title>
+</head>
+<body>
+  <main>
+    <h1>EcomPlus Public Tech Index</h1>
+    <p>Approved open-source tools and commerce kits from <a href="https://ecomplus.in">ecomplus.in</a>.</p>
+    <ul id="projects"></ul>
+  </main>
+  <script>
+    fetch('./data/projects.json')
+      .then((r) => r.json())
+      .then((data) => {
+        const list = document.getElementById('projects');
+        (data.projects || []).forEach((p) => {
+          const li = document.createElement('li');
+          li.textContent = `${p.id} — ${p.name}: ${p.summary}`;
+          list.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>

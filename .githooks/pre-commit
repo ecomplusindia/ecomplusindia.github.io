@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Block secrets, WP configs, SQL dumps, mobile keystores, and >5MB binaries
+MAX_BYTES=$((5 * 1024 * 1024))
+
+while IFS= read -r -d '' file; do
+  [[ -f "${file}" ]] || continue
+  case "${file}" in
+    *.env|*.env.*|*.pem|*.key|*.p12|*.keystore|*.jks|*.mobileprovision|key.properties|AuthKey_*.p8|wp-config.php|wp-content/uploads/*|*.sql|*.sql.gz|*.wpress)
+      if [[ "${file}" != *.env.example ]]; then
+        echo "BLOCKED: Sensitive or prohibited file staged: ${file}" >&2
+        exit 1
+      fi
+      ;;
+  esac
+
+  size=$(wc -c < "${file}")
+  if [[ "${size}" -gt "${MAX_BYTES}" ]]; then
+    echo "BLOCKED: File exceeds 5MB limit (${size} bytes): ${file}" >&2
+    exit 1
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=ACM)
